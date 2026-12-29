@@ -1,6 +1,7 @@
 """Each key binding of the dashboard does what the spec says."""
 
-import time
+import asyncio
+import threading
 from typing import override
 
 from textual.widgets import DataTable
@@ -93,25 +94,41 @@ async def test_the_cpu_panel_holds_one_gauge(make_app: AppFactory) -> None:
         assert len(app.screen.query_one("#cpu").query(Gauge)) == 1
 
 
-class SlowCpu(FakeSource):
-    """A fake whose CPU read takes a second."""
+# A hang ends as a failure. A green run comes nowhere near the limit.
+_LIMIT = 30.0
+
+
+class HeldCpu(FakeSource):
+    """A fake whose CPU read waits until the test releases it."""
+
+    def __init__(self) -> None:
+        """Start with no read, and with the hold closed."""
+        super().__init__()
+        self.started = threading.Event()
+        self.released = threading.Event()
+        self.answered = threading.Event()
 
     @override
     def usage(self) -> Result[Percent, CollectorError]:
-        """Answer after one second."""
-        time.sleep(1.0)
+        """Answer after the release, or at the limit when the read blocks the test itself."""
+        self.started.set()
+        self.released.wait(_LIMIT)
+        self.answered.set()
         return super().usage()
 
 
 async def test_keys_answer_while_a_source_is_slow() -> None:
     """The worker reads off the event loop, so `2` switches the view while the read waits."""
-    app = VitalsApp(sources=fake_sources(SlowCpu()), interval=Seconds(10.0))
-    async with app.run_test(size=(120, 40)) as pilot:
-        await pilot.pause()
-        started = time.monotonic()
-        await pilot.press("2")
-        assert isinstance(app.screen, ProcessesView)
-        assert time.monotonic() - started < 0.5
+    source = HeldCpu()
+    app = VitalsApp(sources=fake_sources(source), interval=Seconds(600.0))
+    try:
+        async with asyncio.timeout(_LIMIT), app.run_test(size=(120, 40)) as pilot:
+            assert await asyncio.to_thread(source.started.wait, _LIMIT)
+            await pilot.press("2")
+            assert isinstance(app.screen, ProcessesView)
+            assert not source.answered.is_set()
+    finally:
+        source.released.set()
 
 
 def test_the_registry_names_both_views() -> None:
