@@ -68,8 +68,9 @@ class OverviewView(View):
         self._show_cpu(snapshot)
         self._show_gpu(snapshot)
         self._show_memory(snapshot)
-        await self._show_disks(snapshot)
         self._show_temperatures(snapshot, points, interval)
+        # The disks come last: only they wait, and a close during the wait removes the panels.
+        await self._show_disks(snapshot)
 
     def _panel(self, panel_id: str) -> Panel:
         return self.query_one(f"#{panel_id}", Panel)

@@ -21,6 +21,9 @@ class DiskBars(Vertical):
         if mounts != self._mounts:
             await self.remove_children()
             await self.mount_all(Gauge(mount) for mount in mounts)
+            # The app can close during the two waits above, and the bars are gone then.
+            if not self.app.is_running:
+                return
             # Every label takes the width of the longest mount point, so the bars line up.
             width = max((len(mount) for mount in mounts), default=0) + 2
             for label in self.query(".gauge-label"):

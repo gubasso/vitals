@@ -117,6 +117,8 @@ class VitalsApp(App[None]):
 
     async def on_snapshot_ready(self, message: SnapshotReady) -> None:
         """Keep the snapshot, extend the history, and draw the active view."""
+        if not self.is_running:  # The app closes, so nothing shows this snapshot.
+            return
         self.latest = message.snapshot
         self._log_failures(message.snapshot)
         self.history.append(_point(message.snapshot))
@@ -129,6 +131,9 @@ class VitalsApp(App[None]):
         await self._draw()
 
     async def _draw(self) -> None:
+        # The app can close during a view switch, and no screen is left to draw on then.
+        if not self.is_running:
+            return
         screen = self.screen
         if self.latest is not None and isinstance(screen, View):
             await screen.show(self.latest, self.history.points(), self.interval)
