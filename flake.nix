@@ -10,13 +10,10 @@
     # `flake-edit update spec-driven-docs` from a shell. Run `sdd upgrade`
     # when the new release moves the canon.
     spec-driven-docs = {
-      url = "github:gubasso/spec-driven-docs/v0.18.1";
+      url = "github:gubasso/spec-driven-docs/v0.20.2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.spec-driven-docs.follows = "";
       inputs.release-kit.follows = "release-kit";
-      # Its exobrain serves only its own devShell, and the host supplies the
-      # CLI here, so the lock carries no copy of exobrain-tech.
-      inputs.exobrain-tech.follows = "";
     };
 
     # The branch workflow of the repository (rk): worktrees, local squash

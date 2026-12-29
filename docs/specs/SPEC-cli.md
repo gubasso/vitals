@@ -32,7 +32,7 @@ The function `main` MUST match the `Result` of the run, print the message of a `
 - WHEN the user runs `vitals`
 - THEN stderr names the file path and the parse error, and the exit code is 78
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:the-exit-codes-follow-sysexits` — The exit codes follow sysexits
 
@@ -44,7 +44,7 @@ The command MUST exit 0 on success, 64 on a usage error, 69 when no source of th
 - WHEN the user runs `vitals --view network`
 - THEN stderr lists the known views, and the exit code is 64
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:the-flags-select-the-run` — The flags select the run
 
@@ -56,7 +56,7 @@ The command MUST accept `--view NAME`, `--interval SECONDS`, `--theme NAME`, `--
 - WHEN the user runs `vitals --help`
 - THEN stdout names each flag and the views `overview` and `processes`, and the exit code is 0
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:once-prints-one-snapshot-as-json` — once prints one snapshot as JSON
 
@@ -68,7 +68,7 @@ When the user passes `--once`, the command MUST build one `Snapshot`, print it a
 - WHEN a script runs `vitals --once`
 - THEN stdout parses as JSON, and the key `gpu` holds the temperature in degrees Celsius
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:flags-win-over-environment-over-file` — Flags win over the environment, which wins over the file
 
@@ -80,7 +80,7 @@ The configuration MUST resolve each setting from the flag first, then the `VITAL
 - WHEN the user runs `vitals --interval 1`
 - THEN the app samples every second
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:a-configuration-error-names-its-layer` — A configuration error names its layer
 
@@ -92,7 +92,7 @@ If a setting fails validation, then the message MUST name the layer that supplie
 - WHEN the user runs `vitals`
 - THEN stderr names `VITALS_INTERVAL` and the rule it breaks, and the exit code is 78
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:the-configuration-file-follows-xdg` — The configuration file follows XDG
 
@@ -104,7 +104,7 @@ The command MUST read its configuration from `${XDG_CONFIG_HOME:-$HOME/.config}/
 - WHEN the user runs `vitals --once`
 - THEN the command runs on the defaults and exits 0
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `cli:logs-go-to-a-file-only` — Logs go to a file only
 
@@ -116,7 +116,7 @@ The command MUST write its log to `${XDG_STATE_HOME:-$HOME/.local/state}/vitals/
 - WHEN the collector logs a warning
 - THEN the line appears in `vitals.log` and nowhere on the screen
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ## Unenforced
 

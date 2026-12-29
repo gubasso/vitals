@@ -32,7 +32,7 @@ The type check MUST run mypy with `strict`, `warn_unreachable`, the error codes 
 - WHEN the commit hook runs mypy
 - THEN mypy reports `explicit-any`, and the commit fails
 
-Verify: `pre-commit run mypy --all-files`
+Verify: `prek run mypy --all-files`
 
 ### `typing:a-fallible-operation-returns-a-result` — A fallible operation returns a Result
 
@@ -44,7 +44,7 @@ When an operation can fail, the function MUST return `Result[T, E]` from `return
 - WHEN the collector runs
 - THEN it returns a `Failure` that holds a `CollectorError` of the kind `permission-denied`, and no exception leaves the collector
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `typing:a-match-lists-every-case` — A match lists every case
 
@@ -56,7 +56,7 @@ When code matches on a `Result` or on a `StrEnum`, the `match` MUST list every c
 - WHEN the commit hook runs mypy
 - THEN mypy reports `exhaustive-match` for the unhandled `Failure` case
 
-Verify: `pre-commit run mypy --all-files`
+Verify: `prek run mypy --all-files`
 
 ### `typing:pydantic-owns-every-boundary` — pydantic owns every boundary
 
@@ -68,7 +68,7 @@ Where outside data enters the program, from the configuration file, the environm
 - WHEN `vitals` loads its configuration
 - THEN validation fails and names the key and the file
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `typing:a-frozen-dataclass-owns-every-internal-value` — A frozen dataclass owns every internal value
 
@@ -80,7 +80,7 @@ An internal value that crosses a module boundary, such as a sample, a snapshot, 
 - WHEN it reads the source
 - THEN it returns a `MemorySample` dataclass, and assigning one of its fields raises `FrozenInstanceError`
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `typing:a-unit-is-a-newtype` — A unit is a NewType, and a closed set is a StrEnum
 
@@ -92,7 +92,7 @@ A quantity with a unit MUST carry a `NewType` of that unit, such as `Percent`, `
 - WHEN a caller passes a `Bytes` value
 - THEN mypy reports `arg-type`
 
-Verify: `pre-commit run mypy --all-files`
+Verify: `prek run mypy --all-files`
 
 ### `typing:an-untyped-library-enters-through-one-adapter` — An untyped library enters through one adapter
 
@@ -104,7 +104,7 @@ Where a library ships no types, one adapter module MUST import it, wrap each cal
 - WHEN mypy checks the project
 - THEN only `vitals.adapters.nvml_source` imports `pynvml`, and its one ignore names its code
 
-Verify: `pre-commit run mypy --all-files`
+Verify: `prek run mypy --all-files`
 
 ### `typing:ruff-selects-every-rule-family` — ruff selects every rule family
 
@@ -116,7 +116,7 @@ The lint MUST select every ruff rule family, and its ignore list MUST hold only 
 - WHEN a ruff update adds a rule family
 - THEN the lint applies it with no edit to the configuration
 
-Verify: `pre-commit run ruff-check --all-files`
+Verify: `prek run ruff-check --all-files`
 
 ## Unenforced
 

@@ -33,7 +33,7 @@ A collector MUST be a function of its adapter that returns `Result[Sample, Colle
 - WHEN the collector runs
 - THEN it returns `Failure(CollectorError(kind=source-unavailable))`, and the test sees no exception
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:one-collector-per-source` — One collector reads each source
 
@@ -45,7 +45,7 @@ The program MUST hold one collector for each source: the host name and uptime, t
 - WHEN the program builds a `Snapshot`
 - THEN the snapshot holds a `Failure` for the GPU and a `Success` for each other source
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:error-kinds-are-a-closed-set` — The error kinds are a closed set
 
@@ -57,7 +57,7 @@ A `CollectorError` MUST carry a kind from the `StrEnum` `CollectorErrorKind`, wh
 - WHEN the GPU collector runs
 - THEN it returns a `Failure` of the kind `source-unavailable`
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:one-adapter-holds-each-library` — One adapter holds each system library
 
@@ -69,7 +69,7 @@ The module `vitals.adapters.psutil_source` MUST be the only importer of `psutil`
 - WHEN the test suite runs
 - THEN the import-boundary test fails and names the module
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:the-cpu-sample-is-aggregate` — The CPU sample is aggregate
 
@@ -81,7 +81,7 @@ The CPU collector MUST return the aggregate usage in percent, the package temper
 - WHEN the CPU collector runs
 - THEN the sample holds the one value 37 percent and no list of cores
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:mounts-collapse-by-device` — Mounts collapse by block device
 
@@ -93,7 +93,7 @@ The disk collector MUST return one sample for each block device that holds a mou
 - WHEN the disk collector runs
 - THEN it returns three samples, labeled `/`, `/boot/efi`, and `/run/media/gbasso/data`
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:the-gpu-reads-nvml-at-runtime` — The GPU collector reads NVML at runtime
 
@@ -105,7 +105,7 @@ The GPU collector MUST load `libnvidia-ml.so.1` through `pynvml` when it first r
 - WHEN the GPU collector runs
 - THEN it returns a `GpuSample` with the device name and all four values
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:processes-are-ranked-by-cpu-and-memory` — The processes are ranked by CPU and by memory
 
@@ -117,7 +117,7 @@ The processes collector MUST return the top processes by CPU usage and the top p
 - WHEN the processes collector runs
 - THEN it returns a `Success` without that process
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ### `collectors:history-keeps-a-fixed-window` — The history keeps a fixed window
 
@@ -129,7 +129,7 @@ The temperature history MUST keep the samples of the last five minutes in a ring
 - WHEN one more sample arrives
 - THEN the history still holds 150 samples, and the oldest one is gone
 
-Verify: `pre-commit run pytest --hook-stage manual --all-files`
+Verify: `prek run pytest --hook-stage manual --all-files`
 
 ## Unenforced
 
